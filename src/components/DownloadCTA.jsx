@@ -4,7 +4,7 @@ import FloatingShapes from './FloatingShapes'
 import logo from '../assets/logo.png'
 import api from '../lib/api'
 
-const APK_URL = '/arasumate-v1.apk'
+const APK_URL = '/kamply-v1.apk'
 
 const track = (source) => {
   api.post('/downloads/track', { source }).catch(() => { })
