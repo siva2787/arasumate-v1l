@@ -15,7 +15,7 @@ export default function AdminLayout({ children }) {
   const [open, setOpen] = useState(false)
 
   const logout = () => {
-    localStorage.removeItem('arasumate_admin_token')
+    localStorage.removeItem('kamply_admin_token')
     navigate('/admin')
   }
 
@@ -35,7 +35,7 @@ export default function AdminLayout({ children }) {
             end={end}
             onClick={() => setOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${isActive ? 'bg-grad-primary text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'
+              `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${isActive ? 'bg-white text-ink' : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`
             }
           >
@@ -46,11 +46,11 @@ export default function AdminLayout({ children }) {
 
       <motion.button
         onClick={logout}
-        whileHover={{ scale: 1.03, boxShadow: '0 0 25px rgba(239,68,68,0.5)' }}
+        whileHover={{ scale: 1.03, boxShadow: '0 0 25px rgba(255,255,255,0.25)' }}
         whileTap={{ scale: 0.97 }}
-        className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-white text-red-500 overflow-hidden group shadow-[0_0_15px_rgba(239,68,68,0.25)]"
+        className="relative flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-white text-ink overflow-hidden group"
       >
-        <span className="absolute inset-0 bg-gradient-to-r from-red-50 via-white to-red-50 opacity-0 group-hover:opacity-100 transition-opacity" />
+        <span className="absolute inset-0 bg-ink/5 opacity-0 group-hover:opacity-100 transition-opacity" />
         <LogOut size={17} className="relative z-10" />
         <span className="relative z-10">Logout</span>
       </motion.button>

@@ -2,12 +2,12 @@ import { motion } from 'framer-motion'
 import { Atom, Server, Database, Cloud, Flame, Triangle } from 'lucide-react'
 
 const stack = [
-  { icon: Atom, name: 'React + Vite', sub: 'Frontend', color: '#61DAFB' },
-  { icon: Server, name: 'Node.js + Express', sub: 'Backend', color: '#3C873A' },
-  { icon: Database, name: 'MongoDB Atlas', sub: 'Database', color: '#47A248' },
-  { icon: Cloud, name: 'Render', sub: 'Backend Hosting', color: '#6C4CFF' },
-  { icon: Flame, name: 'Firebase', sub: 'Cloud Messaging', color: '#FFA000' },
-  { icon: Triangle, name: 'Vercel', sub: 'Frontend Hosting', color: '#111111' },
+  { icon: Atom, name: 'React + Vite', sub: 'Frontend', color: '#0A0A0A' },
+  { icon: Server, name: 'Node.js + Express', sub: 'Backend', color: '#0A0A0A' },
+  { icon: Database, name: 'MongoDB Atlas', sub: 'Database', color: '#0A0A0A' },
+  { icon: Cloud, name: 'Render', sub: 'Backend Hosting', color: '#0A0A0A' },
+  { icon: Flame, name: 'Firebase', sub: 'Cloud Messaging', color: '#0A0A0A' },
+  { icon: Triangle, name: 'Vercel', sub: 'Frontend Hosting', color: '#0A0A0A' },
 ]
 
 export default function TechStack() {

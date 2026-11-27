@@ -33,7 +33,7 @@ export default function Footer() {
                 href={href}
                 target={href.startsWith('tel:') ? undefined : '_blank'}
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
               >
                 <Icon size={15} />
               </a>
@@ -45,7 +45,7 @@ export default function Footer() {
             <p className="font-display font-semibold mb-4 text-sm">{c.title}</p>
             <ul className="space-y-2.5 text-sm text-white/50">
               {c.items.map((i) => (
-                <li key={i} className="hover:text-primary transition-colors cursor-pointer">{i}</li>
+                <li key={i} className="hover:text-white transition-colors cursor-pointer">{i}</li>
               ))}
             </ul>
           </div>
@@ -59,7 +59,7 @@ export default function Footer() {
             href="https://easwar-dev.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#F5E6C8] font-semibold no-underline hover:underline hover:text-[#FFF3D6] transition-colors"
+            className="text-white font-semibold no-underline hover:underline transition-colors"
           >
             Easwar S
           </a>
@@ -67,7 +67,7 @@ export default function Footer() {
         <motion.button
           whileHover={{ y: -3 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="w-10 h-10 rounded-full bg-grad-primary flex items-center justify-center text-white"
+          className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-ink"
         >
           <ArrowUp size={16} />
         </motion.button>

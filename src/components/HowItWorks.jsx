@@ -39,7 +39,7 @@ export default function HowItWorks() {
               className="flex flex-col items-center text-center"
             >
               <motion.span
-                whileInView={{ boxShadow: ['0 0 0px rgba(108,76,255,0)', '0 0 30px rgba(108,76,255,0.4)', '0 0 10px rgba(108,76,255,0.2)'] }}
+                whileInView={{ boxShadow: ['0 0 0px rgba(0,0,0,0)', '0 0 30px rgba(0,0,0,0.3)', '0 0 10px rgba(0,0,0,0.12)'] }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.2, delay: i * 0.15 }}
                 className="w-16 h-16 rounded-full bg-grad-primary text-white flex items-center justify-center mb-5 relative z-10"

@@ -100,7 +100,7 @@ export default function Contact() {
             className={`w-full mb-5 resize-none ${inputClass}`}
           />
           {status === 'error' && (
-            <p className="text-xs font-medium text-red-500 mb-4">Failed to send. Please try again.</p>
+            <p className="text-xs font-medium text-ink mb-4">Failed to send. Please try again.</p>
           )}
           <motion.button
             whileHover={{ scale: 1.03 }}

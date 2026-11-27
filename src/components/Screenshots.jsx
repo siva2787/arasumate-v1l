@@ -5,14 +5,14 @@ import marks from '../assets/marks.jpg'
 import attendance from '../assets/attendance.jpg'
 import cgpa from '../assets/cgpa.jpg'
 import resources from '../assets/resources.jpg'
-import notifications from '../assets/notifications.jpg'
+import sara from '../assets/sara.jpg'
 
 const screens = [
-  { title: 'Marks', img: marks },
-  { title: 'Attendance', img: attendance },
+  { title: 'Sara AI', img: sara },
   { title: 'CGPA', img: cgpa },
   { title: 'Resources', img: resources },
-  { title: 'Notifications', img: notifications },
+  { title: 'Marks', img: marks },
+  { title: 'Attendance', img: attendance },
 ]
 
 export default function Screenshots() {
@@ -88,11 +88,12 @@ export default function Screenshots() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
               whileHover={{ y: -14, rotateY: -6 }}
-              className="snap-center shrink-0 w-52 sm:w-56 aspect-[9/19] rounded-[2.25rem] bg-ink border-[6px] border-ink shadow-2xl overflow-hidden relative"
+              className="snap-center shrink-0 w-52 sm:w-56 flex flex-col items-center"
             >
-              <img src={img} alt={title} className="w-full h-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
-              <p className="absolute bottom-2 left-0 right-0 text-center text-white font-display font-bold text-sm">{title}</p>
+              <div className="w-full aspect-[720/1562] rounded-[2.25rem] bg-ink border-[6px] border-ink shadow-2xl overflow-hidden">
+                <img src={img} alt={title} className="w-full h-full object-cover" />
+              </div>
+              <p className="mt-4 text-ink font-display font-semibold text-sm">{title}</p>
             </motion.div>
           ))}
         </div>

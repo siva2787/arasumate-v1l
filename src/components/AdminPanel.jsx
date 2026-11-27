@@ -66,9 +66,9 @@ export default function AdminPanel() {
 
           <div className="relative rounded-2xl border-8 border-ink bg-ink shadow-2xl overflow-hidden">
             <div className="flex items-center gap-1.5 px-4 py-2.5 bg-ink">
-              <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
             </div>
             <div className="bg-white p-6">
               <div className="flex items-center justify-between mb-6">

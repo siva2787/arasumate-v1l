@@ -45,9 +45,9 @@ export default function AdminDashboard() {
 
   const cards = [
     { label: 'Total Users', value: stats.totalUsers, icon: Users, color: 'bg-primary/10 text-primary' },
-    { label: 'Active Devices', value: stats.activeUsers, icon: Smartphone, color: 'bg-emerald-100 text-emerald-600' },
-    { label: 'Notifications Sent', value: stats.notificationsSent, icon: BellRing, color: 'bg-orange-100 text-orange-600' },
-    { label: 'Installs Today', value: stats.installsToday, icon: TrendingUp, color: 'bg-blue-100 text-blue-600' },
+    { label: 'Active Devices', value: stats.activeUsers, icon: Smartphone, color: 'bg-ink/10 text-ink' },
+    { label: 'Notifications Sent', value: stats.notificationsSent, icon: BellRing, color: 'bg-ink/10 text-ink' },
+    { label: 'Installs Today', value: stats.installsToday, icon: TrendingUp, color: 'bg-ink/10 text-ink' },
   ]
 
   const maxCount = Math.max(1, ...series.map((s) => s.count))
@@ -147,7 +147,7 @@ export default function AdminDashboard() {
                   <td className="py-3 font-medium">{u.studentId || u.fcmToken?.slice(0, 14) + '…'}</td>
                   <td className="py-3 text-ink/50">{new Date(u.createdAt).toLocaleDateString()}</td>
                   <td className="py-3">
-                    <span className={`text-xs px-2.5 py-1 rounded-full ${Date.now() - new Date(u.lastActiveAt).getTime() < 86400000 ? 'bg-emerald-100 text-emerald-600' : 'bg-ink/5 text-ink/40'}`}>
+                    <span className={`text-xs px-2.5 py-1 rounded-full ${Date.now() - new Date(u.lastActiveAt).getTime() < 86400000 ? 'bg-ink text-white' : 'bg-ink/5 text-ink/40'}`}>
                       {Date.now() - new Date(u.lastActiveAt).getTime() < 86400000 ? 'Active' : 'Inactive'}
                     </span>
                   </td>

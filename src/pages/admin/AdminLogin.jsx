@@ -20,8 +20,8 @@ export default function AdminLogin() {
     setLoading(true)
     try {
       const { data } = await api.post('/admin/login', { username, password })
-      localStorage.setItem('arasumate_admin_token', data.token)
-      if (remember) localStorage.setItem('arasumate_admin_user', username)
+      localStorage.setItem('kamply_admin_token', data.token)
+      if (remember) localStorage.setItem('kamply_admin_user', username)
       navigate('/admin/dashboard')
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid username or password')
@@ -38,7 +38,7 @@ export default function AdminLogin() {
       <motion.a
         href="/"
         whileHover={{ x: -3 }}
-        className="absolute top-5 left-4 sm:top-8 sm:left-8 inline-flex items-center gap-1.5 glass pl-2.5 pr-4 py-2 rounded-full text-sm font-medium text-ink/70 hover:text-primary shadow-glass transition-colors z-20"
+        className="absolute top-5 left-4 sm:top-8 sm:left-8 inline-flex items-center gap-1.5 glass pl-2.5 pr-4 py-2 rounded-full text-sm font-medium text-ink/70 hover:text-ink shadow-glass transition-colors z-20"
       >
         <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center">
           <ChevronLeft size={14} />
@@ -69,7 +69,7 @@ export default function AdminLogin() {
           <p className="text-sm text-ink/50 mb-7">Secure access to admin panel.</p>
 
           {error && (
-            <div className="mb-4 text-xs font-medium text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">
+            <div className="mb-4 text-xs font-medium text-ink bg-ink/5 border border-ink/15 rounded-lg px-3 py-2">
               {error}
             </div>
           )}
@@ -80,7 +80,7 @@ export default function AdminLogin() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="admin"
-            className="w-full bg-white rounded-xl px-4 py-3 text-sm mb-5 border border-primary/10 outline-none focus:ring-2 focus:ring-primary/40"
+            className="w-full bg-white rounded-xl px-4 py-3 text-sm mb-5 border border-ink/15 outline-none focus:ring-2 focus:ring-primary/40"
           />
 
           <label className="block text-xs font-semibold text-ink/60 mb-1.5">Password</label>
@@ -91,7 +91,7 @@ export default function AdminLogin() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••"
-              className="w-full bg-white rounded-xl px-4 py-3 pr-11 text-sm border border-primary/10 outline-none focus:ring-2 focus:ring-primary/40"
+              className="w-full bg-white rounded-xl px-4 py-3 pr-11 text-sm border border-ink/15 outline-none focus:ring-2 focus:ring-primary/40"
             />
             <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink/40">
               {showPw ? <EyeOff size={16} /> : <Eye size={16} />}

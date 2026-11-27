@@ -127,7 +127,7 @@ export default function AdminNotifications() {
             <button
               type="button"
               onClick={() => setTarget('all')}
-              className={`flex items-center gap-2 justify-center rounded-xl py-3 text-sm font-medium border transition-colors ${target === 'all' ? 'bg-grad-primary text-white border-transparent' : 'border-primary/10 text-ink/60'
+              className={`flex items-center gap-2 justify-center rounded-xl py-3 text-sm font-medium border transition-colors ${target === 'all' ? 'bg-grad-primary text-white border-transparent' : 'border-ink/15 text-ink/60'
                 }`}
             >
               <Users size={15} /> All Users
@@ -135,7 +135,7 @@ export default function AdminNotifications() {
             <button
               type="button"
               onClick={() => setTarget('active')}
-              className={`flex items-center gap-2 justify-center rounded-xl py-3 text-sm font-medium border transition-colors ${target === 'active' ? 'bg-grad-primary text-white border-transparent' : 'border-primary/10 text-ink/60'
+              className={`flex items-center gap-2 justify-center rounded-xl py-3 text-sm font-medium border transition-colors ${target === 'active' ? 'bg-grad-primary text-white border-transparent' : 'border-ink/15 text-ink/60'
                 }`}
             >
               <Smartphone size={15} /> Active Only
@@ -143,7 +143,7 @@ export default function AdminNotifications() {
           </div>
 
           {result && (
-            <div className={`mb-4 text-xs font-medium rounded-lg px-3 py-2 ${result.ok ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'}`}>
+            <div className={`mb-4 text-xs font-medium rounded-lg px-3 py-2 ${result.ok ? 'bg-ink/5 text-ink border border-ink/15' : 'bg-ink text-white'}`}>
               {result.message}
             </div>
           )}
@@ -164,7 +164,7 @@ export default function AdminNotifications() {
           <div className="bg-white/10 rounded-2xl overflow-hidden">
             {preview && <img src={preview} alt="" className="w-full h-32 object-cover" />}
             <div className="p-4 flex gap-3 items-start">
-              <span className="w-9 h-9 rounded-lg bg-grad-primary flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-lg bg-white text-ink flex items-center justify-center shrink-0">
                 <BellRing size={16} />
               </span>
               <div>

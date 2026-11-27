@@ -76,7 +76,7 @@ export default function AdminUsers() {
                   <td className="py-3.5 text-ink/40 font-mono text-xs">{(u.fcmToken || '').slice(0, 18)}…</td>
                   <td className="py-3.5 text-ink/50">{new Date(u.lastActiveAt).toLocaleDateString()}</td>
                   <td className="py-3.5">
-                    <span className={`text-xs px-2.5 py-1 rounded-full ${isActive(u) ? 'bg-emerald-100 text-emerald-600' : 'bg-ink/5 text-ink/40'}`}>
+                    <span className={`text-xs px-2.5 py-1 rounded-full ${isActive(u) ? 'bg-ink text-white' : 'bg-ink/5 text-ink/40'}`}>
                       {isActive(u) ? 'Active' : 'Inactive'}
                     </span>
                   </td>

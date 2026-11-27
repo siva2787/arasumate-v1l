@@ -27,10 +27,10 @@ export default function Hero() {
   ]
 
   const classes = [
-    { time: '9:15 AM', name: 'Cloud Computing', tag: 'Theory', color: 'border-emerald-400', chip: 'bg-emerald-100 text-emerald-700' },
-    { time: '10:05 AM', name: 'Deep Learning', tag: 'Theory', color: 'border-sky-400', chip: 'bg-sky-100 text-sky-700' },
-    { time: '11:10 AM', name: 'Distributed Computing', tag: 'Theory', color: 'border-orange-400', chip: 'bg-orange-100 text-orange-700' },
-    { time: '12:00 PM', name: 'Big Data Analytics', tag: 'Theory', color: 'border-sky-400', chip: 'bg-sky-100 text-sky-700' },
+    { time: '9:15 AM', name: 'Cloud Computing', tag: 'Theory', color: 'border-ink', chip: 'bg-ink/10 text-ink' },
+    { time: '10:05 AM', name: 'Deep Learning', tag: 'Theory', color: 'border-ink/50', chip: 'bg-ink/10 text-ink' },
+    { time: '11:10 AM', name: 'Distributed Computing', tag: 'Theory', color: 'border-ink/30', chip: 'bg-ink/10 text-ink' },
+    { time: '12:00 PM', name: 'Big Data Analytics', tag: 'Theory', color: 'border-ink/50', chip: 'bg-ink/10 text-ink' },
     { time: '1:30 PM', name: 'CC Lab', tag: 'Lab', color: 'border-gray-400', chip: 'bg-gray-100 text-gray-700' },
   ]
 
@@ -148,7 +148,7 @@ export default function Hero() {
                 <p className="text-[13px] font-display font-bold text-ink">Dashboard</p>
                 <span className="relative">
                   <Bell size={14} className="text-primary" />
-                  <span className="absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full bg-red-500 text-white text-[6px] flex items-center justify-center">9</span>
+                  <span className="absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full bg-ink text-white text-[6px] flex items-center justify-center">9</span>
                 </span>
               </div>
 
@@ -168,19 +168,19 @@ export default function Hero() {
                   <div className="bg-white border border-ink/10 rounded-xl p-2.5">
                     <p className="text-[8px] text-ink/40">Attendance</p>
                     <p className="text-sm font-bold text-ink">72%</p>
-                    <p className="text-[7px] text-orange-500 font-medium">Average</p>
+                    <p className="text-[7px] text-ink/60 font-medium">Average</p>
                   </div>
                   <div className="bg-white border border-ink/10 rounded-xl p-2.5">
                     <p className="text-[8px] text-ink/40">Internals</p>
                     <p className="text-sm font-bold text-ink">78%</p>
-                    <p className="text-[7px] text-emerald-500 font-medium">Good</p>
+                    <p className="text-[7px] text-ink font-medium">Good</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-1.5 bg-orange-50 border border-orange-200 rounded-xl px-2.5 py-2 mt-2.5">
-                  <AlertTriangle size={10} className="text-orange-500 mt-0.5 shrink-0" />
-                  <p className="text-[7px] text-orange-700 leading-snug flex-1">Low Attendance! You need 75% to be eligible for exams.</p>
-                  <ChevronRight size={10} className="text-orange-400 shrink-0 mt-0.5" />
+                <div className="flex items-start gap-1.5 bg-ink/5 border border-ink/15 rounded-xl px-2.5 py-2 mt-2.5">
+                  <AlertTriangle size={10} className="text-ink mt-0.5 shrink-0" />
+                  <p className="text-[7px] text-ink leading-snug flex-1">Low Attendance! You need 75% to be eligible for exams.</p>
+                  <ChevronRight size={10} className="text-ink/50 shrink-0 mt-0.5" />
                 </div>
 
                 <div className="flex items-center justify-between mt-3 mb-1.5">
