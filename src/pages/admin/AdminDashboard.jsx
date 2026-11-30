@@ -136,7 +136,9 @@ export default function AdminDashboard() {
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-ink/40 text-xs border-b border-ink/5">
+                <th className="pb-3 font-medium">Name</th>
                 <th className="pb-3 font-medium">Student ID</th>
+                <th className="pb-3 font-medium">College</th>
                 <th className="pb-3 font-medium">Installed On</th>
                 <th className="pb-3 font-medium">Status</th>
               </tr>
@@ -144,7 +146,9 @@ export default function AdminDashboard() {
             <tbody>
               {recent.map((u) => (
                 <tr key={u._id} className="border-b border-ink/5 last:border-0">
-                  <td className="py-3 font-medium">{u.studentId || u.fcmToken?.slice(0, 14) + '…'}</td>
+                  <td className="py-3 font-medium">{u.name || '—'}</td>
+                  <td className="py-3 text-ink/50">{u.studentId || u.fcmToken?.slice(0, 14) + '…'}</td>
+                  <td className="py-3 text-ink/50">{u.college || '—'}</td>
                   <td className="py-3 text-ink/50">{new Date(u.createdAt).toLocaleDateString()}</td>
                   <td className="py-3">
                     <span className={`text-xs px-2.5 py-1 rounded-full ${Date.now() - new Date(u.lastActiveAt).getTime() < 86400000 ? 'bg-ink text-white' : 'bg-ink/5 text-ink/40'}`}>

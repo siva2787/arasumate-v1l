@@ -23,7 +23,11 @@ export default function AdminUsers() {
   }, [])
 
   const filtered = users.filter((u) =>
-    (u.studentId || u.fcmToken || '').toLowerCase().includes(query.toLowerCase())
+    [u.name, u.studentId, u.college, u.department, u.fcmToken]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .includes(query.toLowerCase())
   )
 
   const isActive = (u) => Date.now() - new Date(u.lastActiveAt).getTime() < 24 * 60 * 60 * 1000
@@ -54,13 +58,14 @@ export default function AdminUsers() {
             No users found yet — this list fills automatically once the app registers a device.
           </p>
         ) : (
-          <table className="w-full text-sm min-w-[600px]">
+          <table className="w-full text-sm min-w-[800px]">
             <thead>
               <tr className="text-left text-ink/40 text-xs border-b border-ink/5">
+                <th className="pb-3 font-medium">Name</th>
                 <th className="pb-3 font-medium">Student ID</th>
+                <th className="pb-3 font-medium">College</th>
                 <th className="pb-3 font-medium">Department</th>
                 <th className="pb-3 font-medium">Year / Sem</th>
-                <th className="pb-3 font-medium">FCM Token</th>
                 <th className="pb-3 font-medium">Last Active</th>
                 <th className="pb-3 font-medium">Status</th>
               </tr>
@@ -69,11 +74,12 @@ export default function AdminUsers() {
               {filtered.map((u) => (
                 <tr key={u._id} className="border-b border-ink/5 last:border-0">
                   <td className="py-3.5 flex items-center gap-2 font-medium">
-                    <Smartphone size={14} className="text-primary" /> {u.studentId || '—'}
+                    <Smartphone size={14} className="text-primary" /> {u.name || '—'}
                   </td>
+                  <td className="py-3.5 text-ink/50">{u.studentId || '—'}</td>
+                  <td className="py-3.5 text-ink/50">{u.college || '—'}</td>
                   <td className="py-3.5 text-ink/50">{u.department || '—'}</td>
                   <td className="py-3.5 text-ink/50">{[u.year, u.semester].filter(Boolean).join(' / ') || '—'}</td>
-                  <td className="py-3.5 text-ink/40 font-mono text-xs">{(u.fcmToken || '').slice(0, 18)}…</td>
                   <td className="py-3.5 text-ink/50">{new Date(u.lastActiveAt).toLocaleDateString()}</td>
                   <td className="py-3.5">
                     <span className={`text-xs px-2.5 py-1 rounded-full ${isActive(u) ? 'bg-ink text-white' : 'bg-ink/5 text-ink/40'}`}>
