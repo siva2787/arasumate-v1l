@@ -7,6 +7,7 @@ import api from '../../lib/api'
 export default function AdminNotifications() {
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
+  const [link, setLink] = useState('')
   const [image, setImage] = useState(null)
   const [preview, setPreview] = useState('')
   const [target, setTarget] = useState('all')
@@ -52,6 +53,7 @@ export default function AdminNotifications() {
       formData.append('title', title)
       formData.append('body', body)
       formData.append('target', target)
+      if (link) formData.append('link', link)
       if (image) formData.append('image', image)
 
       const { data } = await api.post('/admin/notifications/send', formData, {
@@ -60,6 +62,7 @@ export default function AdminNotifications() {
       setResult({ ok: true, message: `Sent to ${data.recipientCount ?? 'all'} devices.` })
       setTitle('')
       setBody('')
+      setLink('')
       removeImage()
       loadHistory()
     } catch (err) {
@@ -100,6 +103,15 @@ export default function AdminNotifications() {
             onChange={(e) => setBody(e.target.value)}
             placeholder="Type the notification message..."
             className="w-full bg-primary/5 rounded-xl px-4 py-3 text-sm mb-5 outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+          />
+
+          <label className="block text-xs font-semibold text-ink/60 mb-1.5">Link (optional)</label>
+          <input
+            type="url"
+            value={link}
+            onChange={(e) => setLink(e.target.value)}
+            placeholder="https://... (e.g. APK download link)"
+            className="w-full bg-primary/5 rounded-xl px-4 py-3 text-sm mb-5 outline-none focus:ring-2 focus:ring-primary/30"
           />
 
           <label className="block text-xs font-semibold text-ink/60 mb-2">Image (optional)</label>
@@ -170,6 +182,7 @@ export default function AdminNotifications() {
               <div>
                 <p className="text-sm font-semibold">{title || 'Notification title'}</p>
                 <p className="text-xs text-white/50 mt-1">{body || 'Your message will appear here.'}</p>
+                {link && <p className="text-[10px] text-white/60 mt-2 break-all">{link}</p>}
                 <p className="text-[10px] text-white/30 mt-2">KAMPLY • now</p>
               </div>
             </div>
@@ -202,6 +215,7 @@ export default function AdminNotifications() {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold">{n.title}</p>
                   <p className="text-xs text-ink/50 mt-0.5">{n.body}</p>
+                  {n.linkUrl && <p className="text-[10px] text-primary mt-0.5 break-all">{n.linkUrl}</p>}
                   <div className="flex items-center gap-2 mt-1.5">
                     <span className="text-[10px] text-ink/40">{new Date(n.createdAt).toLocaleString()}</span>
                     <span className="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full capitalize">{n.target}</span>
